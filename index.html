@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Primeiro Projeto - Landing Page</title>
+    
+    <!-- Importando uma fonte moderna do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- 
+      ----------------------------------------------------
+      CSS (FOLHA DE ESTILO)
+      Aqui é onde a "mágica" do design acontece.
+      Todo o CSS está dentro desta tag <style>.
+      ----------------------------------------------------
+    -->
+    <style>
+        /* --- 1. Reset Básico e Variáveis --- */
+        
+        /* Define variáveis de cor para fácil manutenção */
+        :root {
+            --cor-primaria: #007BFF; /* Azul principal */
+            --cor-secundaria: #f4f7fc; /* Fundo claro para seções */
+            --cor-texto: #333; /* Cor principal do texto */
+            --cor-cabecalho: #2a2a2a; /* Cor para títulos */
+            --cor-branca: #ffffff;
+            --cor-borda: #e0e0e0;
+        }
+
+        /* Reseta margens, preenchimentos e define o box-sizing */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth; /* Habilita rolagem suave para links âncora */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif; /* Aplica a fonte importada */
+            line-height: 1.6;
+            background-color: var(--cor-branca);
+            color: var(--cor-texto);
+        }
+
+        /* --- 2. Estilos Gerais --- */
+
+        .container {
+            max-width: 1100px; /* Largura máxima do conteúdo */
+            margin: 0 auto; /* Centraliza o conteúdo */
+            padding: 0 20px; /* Espaçamento lateral */
+        }
+
+        h1, h2, h3 {
+            color: var(--cor-cabecalho);
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+
+        h1 { font-size: 2.5rem; }
+        h2 { font-size: 2rem; }
+        h3 { font-size: 1.5rem; }
+
+        p {
+            margin-bottom: 20px;
+        }
+
+        section {
+            padding: 60px 0; /* Espaçamento vertical para todas as seções */
+        }
+
+        /* Estilo básico para botões (Call to Action) */
+        .cta-button {
+            display: inline-block;
+            background-color: var(--cor-primaria);
+            color: var(--cor-branca);
+            padding: 12px 24px;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #0056b3; /* Tom mais escuro de azul no hover */
+            transform: translateY(-2px); /* Leve efeito de "levantar" */
+        }
+
+        /* --- 3. Estrutura (Header, Main, Footer) --- */
+
+        /* Cabeçalho Fixo */
+        header {
+            background-color: var(--cor-branca);
+            padding: 20px 0;
+            border-bottom: 1px solid var(--cor-borda);
+            position: sticky; /* Deixa o menu fixo no topo */
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        header .container {
+            display: flex; /* Alinha o logo e a navegação lado a lado */
+            justify-content: space-between; /* Espaça os itens */
+            align-items: center; /* Centraliza verticalmente */
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--cor-primaria);
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none; /* Remove bolinhas da lista */
+            display: flex;
+            gap: 20px; /* Espaçamento entre os links */
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--cor-texto);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--cor-primaria);
+        }
+
+        /* Conteúdo Principal */
+        main {
+            /* O <main> agrupa todas as seções de conteúdo */
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: var(--cor-cabecalho);
+            color: var(--cor-branca);
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+        }
+
+        /* --- 4. Estilos das Seções Específicas --- */
+
+        /* Seção Hero (Banner Principal) */
+        #hero {
+            background-color: var(--cor-secundaria);
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        #hero h1 {
+            color: var(--cor-primaria);
+            margin-bottom: 10px;
+        }
+
+        #hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+        }
+
+        /* Seção "Sobre o Projeto" */
+        #sobre {
+            text-align: center;
+        }
+
+        #sobre p {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Seção "Tecnologias" (Cards) */
+        #tecnologias {
+            background-color: var(--cor-secundaria);
+        }
+
+        #tecnologias h2 {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .features-grid {
+            display: flex; /* Usa Flexbox para alinhar os cards */
+            justify-content: center; /* Centraliza os cards */
+            gap: 30px; /* Espaço entre os cards */
+            flex-wrap: wrap; /* Permite que os cards quebrem a linha em telas menores */
+        }
+
+        .feature-card {
+            background-color: var(--cor-branca);
+            border: 1px solid var(--cor-borda);
+            border-radius: 12px;
+            padding: 30px;
+            width: 300px; /* Largura fixa para cada card */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px); /* Efeito de flutuar */
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .feature-card h3 {
+            color: var(--cor-primaria);
+        }
+
+        /* Seção "CTA" Final */
+        #cta {
+            text-align: center;
+            background-color: var(--cor-primaria);
+            color: var(--cor-branca);
+            padding: 60px 20px;
+            border-radius: 12px;
+            margin: 40px auto;
+        }
+
+        #cta h2 {
+            color: var(--cor-branca);
+        }
+
+        /* --- 5. Responsividade (Media Query) --- */
+        
+        /* Ajustes para telas menores (celulares) */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.75rem; }
+
+            /* Ajusta o cabeçalho para mobile */
+            header .container {
+                flex-direction: column; /* Empilha logo e nav */
+                gap: 15px;
+            }
+
+            nav ul {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            /* Os cards da seção de features já irão quebrar a linha
+               naturalmente por causa do 'flex-wrap: wrap' */
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- 
+      ----------------------------------------------------
+      HTML (ESTRUTURA)
+      Aqui é onde o conteúdo e a estrutura da página
+      são definidos usando tags semânticas.
+      ----------------------------------------------------
+    -->
+
+    <!-- CABEÇALHO E NAVEGAÇÃO -->
+    <header>
+        <div class="container">
+            <a href="#hero" class="logo">MeuProjeto.css</a>
+            <nav>
+                <ul>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#tecnologias">Tecnologias</a></li>
+                    <li><a href="#cta">Contato (Simulado)</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main>
+
+        <!-- Seção 1: Hero (Banner Principal) -->
+        <section id="hero">
+            <div class="container">
+                <h1>Bem-vindo ao Meu Primeiro Projeto!</h1>
+                <p>Esta é uma Landing Page institucional criada para o desafio, utilizando apenas HTML semântico e CSS moderno.</p>
+                <a href="#sobre" class="cta-button">Saiba Mais Sobre o Projeto</a>
+            </div>
+        </section>
+
+        <!-- Seção 2: Sobre o Projeto -->
+        <section id="sobre">
+            <div class="container">
+                <h2>Sobre Este Desafio</h2>
+                <p>
+                    O objetivo deste projeto é demonstrar os conhecimentos fundamentais de desenvolvimento web front-end.
+                    A página que você está vendo foi construída do zero, focando em uma estrutura HTML limpa e organizada,
+                    e uma estilização CSS flexível e responsiva, utilizando Flexbox e variáveis.
+                </p>
+            </div>
+        </section>
+
+        <!-- Seção 3: Tecnologias (Cards) -->
+        <section id="tecnologias">
+            <div class="container">
+                <h2>O que foi Enfatizado?</h2>
+                <div class="features-grid">
+                    
+                    <!-- Card 1 -->
+                    <div class="feature-card">
+                        <h3>HTML5 Semântico</h3>
+                        <p>
+                            A estrutura usa tags semânticas como <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>,
+                            e <code>&lt;footer&gt;</code>. Isso melhora a acessibilidade e a organização do código.
+                        </p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="feature-card">
+                        <h3>CSS Moderno (Flexbox)</h3>
+                        <p>
+                            O layout dos cards e do cabeçalho é controlado com Flexbox,
+                            permitindo um design flexível que se adapta a diferentes tamanhos de tela.
+                        </out>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="feature-card">
+                        <h3>Design e Interação</h3>
+                        <p>
+                            Pequenos detalhes como <code>:hover</code> em links e botões, <code>box-shadow</code> para profundidade,
+                            e uma paleta de cores coesa (definida com variáveis) tornam a página mais profissional.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 4: Call to Action (CTA) Final -->
+        <section id="cta">
+            <div class="container">
+                <h2>Pronto para o Próximo Nível?</h2>
+                <p>Este projeto é a prova de que com HTML e CSS já é possível construir sites incríveis.</p>
+                <!-- Este botão não leva a lugar algum, é apenas um exemplo de CTA -->
+                <a href="#" class="cta-button" style="background-color: white; color: var(--cor-primaria);">Comece seu Projeto Agora</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 - Criado para o Desafio de Landing Page.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
